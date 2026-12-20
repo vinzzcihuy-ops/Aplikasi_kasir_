@@ -33,6 +33,18 @@ jobs:
           pip install --upgrade pip
           pip install cython==0.29.36 "git+https://github.com/kivy/buildozer.git"
 
+      - name: Siapkan Android SDK
+        run: |
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          mkdir -p $SDK/cmdline-tools
+          curl -sSL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools
+          mv /tmp/cmdtools/cmdline-tools $SDK/cmdline-tools/latest
+          ln -s $SDK/cmdline-tools/latest $SDK/tools
+          yes | $SDK/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK --licenses > /dev/null || true
+          $SDK/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+          ls $SDK $SDK/build-tools
+
       - name: Build APK
         run: |
           set +e
