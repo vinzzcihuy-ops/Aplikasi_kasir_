@@ -39,7 +39,7 @@ jobs:
           yes | buildozer -v android debug 2>&1 | tee build.log
           code=${PIPESTATUS[1]}
           if [ "$code" != "0" ]; then
-            msg=$(grep -v 'system-images\|^\s*$\|^  [a-z-]*;' build.log | grep -iE 'error|fail|exception|traceback|not found|cannot|unable|invalid|denied|license|sdkmanager|aidl|java|exit' | tail -n 30 | cut -c1-200 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            msg=$(sed 's/\x1b\[[0-9;]*m//g' build.log | grep -v '|\|^\s*$\|^[0-9]\.[0-9]* \|^  ' | tail -n 30 | cut -c1-220 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
             echo "::error title=build-log::${msg}"
             exit 1
           fi
