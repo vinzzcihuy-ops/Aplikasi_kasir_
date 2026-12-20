@@ -62,9 +62,20 @@ jobs:
           name: kasir-apk
           path: bin/*.apk
 
+      - name: Terbitkan Release publik
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp bin/*.apk KasirSederhana.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest KasirSederhana.apk \
+            --title "Kasir Sederhana" \
+            --notes "Android: KasirSederhana.apk. Windows: KasirSederhana-Windows.exe."
+
   windows:
+    needs: android
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -78,23 +89,10 @@ jobs:
         with:
           name: kasir-windows
           path: dist/KasirSederhana.exe
-
-  release:
-    needs: [android, windows]
-    if: ${{ !cancelled() && needs.android.result == 'success' }}
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          path: files
-      - name: Terbitkan Release publik
+      - name: Tambahkan EXE ke Release
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
         run: |
-          cp files/kasir-apk/*.apk KasirSederhana.apk
-          [ -f files/kasir-windows/KasirSederhana.exe ] && cp files/kasir-windows/KasirSederhana.exe KasirSederhana-Windows.exe || true
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest KasirSederhana.apk $(ls KasirSederhana-Windows.exe 2>/dev/null) \
-            --title "Kasir Sederhana" \
-            --notes "Android: KasirSederhana.apk. Windows: KasirSederhana-Windows.exe."
+          cp dist/KasirSederhana.exe KasirSederhana-Windows.exe
+          gh release upload latest KasirSederhana-Windows.exe --clobber
