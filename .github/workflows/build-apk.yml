@@ -3,6 +3,10 @@ name: Build APK
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 permissions:
@@ -71,28 +75,3 @@ jobs:
           gh release create latest KasirSederhana.apk \
             --title "Kasir Sederhana" \
             --notes "Android: KasirSederhana.apk. Windows: KasirSederhana-Windows.exe."
-
-  windows:
-    needs: android
-    runs-on: windows-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - name: Build EXE
-        run: |
-          pip install "kivy[base]==2.3.0" pyinstaller
-          pyinstaller --noconfirm --onefile --windowed --name KasirSederhana --icon icon.ico main.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kasir-windows
-          path: dist/KasirSederhana.exe
-      - name: Tambahkan EXE ke Release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cp dist/KasirSederhana.exe KasirSederhana-Windows.exe
-          gh release upload latest KasirSederhana-Windows.exe --clobber

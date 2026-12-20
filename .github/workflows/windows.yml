@@ -1,0 +1,49 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Pasang paket
+        shell: bash
+        timeout-minutes: 8
+        run: pip install "kivy[base]==2.3.0" pyinstaller 2>&1 | tail -n 5
+
+      - name: Build EXE
+        shell: bash
+        timeout-minutes: 12
+        env:
+          KIVY_NO_CONSOLELOG: "1"
+        run: |
+          set +e
+          timeout 540 pyinstaller --noconfirm --onefile --windowed --name KasirSederhana --icon icon.ico main.py > build.log 2>&1
+          code=$?
+          if [ "$code" != "0" ]; then
+            msg=$(tail -n 25 build.log | cut -c1-200 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=build-log::exit=${code}%0A${msg}"
+            exit 1
+          fi
+          ls -la dist
+
+      - name: Terbitkan EXE
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dist/KasirSederhana.exe KasirSederhana-Windows.exe
+          gh release delete windows --yes --cleanup-tag || true
+          gh release create windows KasirSederhana-Windows.exe \
+            --title "Kasir Sederhana untuk Windows" \
+            --notes "Unduh KasirSederhana-Windows.exe lalu jalankan."
