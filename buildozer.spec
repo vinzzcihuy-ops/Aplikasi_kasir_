@@ -7,6 +7,9 @@ source.include_exts = py,png,jpg,kv
 version = 1.0
 requirements = python3,kivy==2.3.0
 orientation = portrait
+icon.filename = %(source.dir)s/icon.png
+presplash.filename = %(source.dir)s/icon.png
+android.presplash_color = #0E5A4A
 fullscreen = 0
 android.api = 33
 android.minapi = 21

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasir Sederhana – Unduh</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--hijau:#0E5A4A;--kuning:#F2B01E;--tinta:#14201C;--kertas:#F6F8F5;--garis:#D5DFDA;--redup:#4C5E57}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:56px 22px 48px}
+header{display:flex;gap:20px;align-items:center}
+header img{width:92px;height:92px;border-radius:22px;flex:none}
+h1{font:800 clamp(34px,8vw,52px)/1.02 "Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+.lead{margin:18px 0 32px;color:var(--redup);max-width:46ch}
+.unduh{display:grid;gap:12px}
+.unduh a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;text-decoration:none;color:inherit;border:2px solid var(--tinta);background:#fff}
+.unduh a.utama{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.unduh strong{display:block;font:800 22px/1.2 "Bricolage Grotesque",system-ui,sans-serif}
+.unduh small{opacity:.8;font-size:14px}
+.unduh .btn{background:var(--kuning);color:var(--tinta);font-weight:700;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.unduh a:hover{box-shadow:0 0 0 4px rgba(242,176,30,.45)}
+a:focus-visible{outline:3px solid var(--kuning);outline-offset:3px}
+h2{font:800 22px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin:40px 0 8px}
+ol{margin:0;padding-left:22px;color:var(--redup)}
+li{margin:4px 0}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--garis);font-size:14px;color:var(--redup)}
+footer a{color:var(--hijau)}
+@media (prefers-color-scheme:dark){
+ :root{--kertas:#0F1A17;--tinta:#EAF1ED;--garis:#27382F;--redup:#A3B6AD}
+ .unduh a{background:#16231F;border-color:#3A5247}
+ .unduh a.utama{background:var(--hijau);border-color:var(--hijau)}
+ .unduh .btn{color:#14201C}
+}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <img src="icon.png" alt="Logo Kasir Sederhana">
+  <h1>Kasir Sederhana</h1>
+ </header>
+ <p class="lead">Hitung belanja, diskon, dan kembalian dengan cepat. Gratis, tanpa iklan, tanpa akun.</p>
+
+ <nav class="unduh" aria-label="Unduh aplikasi">
+  <a class="utama" href="https://github.com/vinzzcihuy-ops/Aplikasi_kasir_/releases/download/latest/KasirSederhana.apk">
+   <span><strong>Unduh untuk Android</strong><small>File APK, ±35 MB</small></span>
+   <span class="btn">Unduh</span>
+  </a>
+  <a href="https://github.com/vinzzcihuy-ops/Aplikasi_kasir_/releases/download/latest/KasirSederhana-Windows.exe">
+   <span><strong>Unduh untuk Windows</strong><small>File EXE, langsung jalan tanpa instal</small></span>
+   <span class="btn">Unduh</span>
+  </a>
+ </nav>
+
+ <h2>Pasang di Android</h2>
+ <ol>
+  <li>Unduh file APK di atas dari HP kamu.</li>
+  <li>Buka file-nya. Jika diminta, izinkan pasang dari sumber tidak dikenal.</li>
+  <li>Ketuk Pasang, lalu buka Kasir Sederhana.</li>
+ </ol>
+
+ <h2>Jalankan di Windows</h2>
+ <ol>
+  <li>Unduh file EXE di atas.</li>
+  <li>Klik dua kali. Jika Windows menampilkan peringatan, pilih Info lainnya, lalu Tetap jalankan.</li>
+ </ol>
+
+ <footer>
+  Kode sumber dan versi lama ada di <a href="https://github.com/vinzzcihuy-ops/Aplikasi_kasir_">GitHub</a>.
+  Proyek Kelompok 3, Logika dan Algoritma.
+ </footer>
+</main>
+</body>
+</html>
